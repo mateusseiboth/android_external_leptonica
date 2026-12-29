@@ -1,0 +1,53 @@
+// Leptonica for LineageOS for PCs: the image library Tesseract needs (external/tesseract). Built without any
+// image codec (ANDROID_BUILD and HAVE_LIB* 0 link Leptonica's own stubs): the app hands over pixels it
+// decoded with Android's BitmapFactory, so no PNG/JPEG/TIFF/GIF/WebP/JP2K/zlib reading happens here.
+// NDK variant (sdk_version), so an app can embed it. android/include/endianness.h is src/endianness.h.in
+// filled for little endian, as the upstream CMake build does.
+package {
+    default_applicable_licenses: ["external_leptonica_license"],
+}
+
+license {
+    name: "external_leptonica_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-BSD-2-Clause"],
+    license_text: ["leptonica-license.txt"],
+}
+
+cc_library_static {
+    name: "libleptonica",
+    visibility: ["//visibility:public"],
+    sdk_version: "current",
+    stl: "c++_static",
+    srcs: ["src/*.c"],
+    local_include_dirs: [
+        "src",
+        "android/include",
+    ],
+    export_include_dirs: [
+        "src",
+        "android/include",
+    ],
+    cflags: [
+        "-DANDROID_BUILD",
+        "-DHAVE_LIBJPEG=0",
+        "-DHAVE_LIBTIFF=0",
+        "-DHAVE_LIBPNG=0",
+        "-DHAVE_LIBZ=0",
+        "-DHAVE_LIBGIF=0",
+        "-DHAVE_LIBUNGIF=0",
+        "-DHAVE_LIBWEBP=0",
+        "-DHAVE_LIBWEBP_ANIM=0",
+        "-DHAVE_LIBJP2K=0",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-function",
+        "-Wno-sign-compare",
+        "-Wno-missing-field-initializers",
+        "-Wno-pointer-sign",
+        "-Wno-incompatible-pointer-types-discards-qualifiers",
+        "-Wno-implicit-fallthrough",
+        "-Wno-error",
+    ],
+}
